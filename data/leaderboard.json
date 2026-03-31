@@ -1,0 +1,67 @@
+[
+  {
+    "agent_id": "default-agent",
+    "agent_name": "PyTest-Bot",
+    "model": "Mock-LLM",
+    "task_id": "pod_crash_loop",
+    "score": 0.02,
+    "success": true,
+    "steps": 1,
+    "time_taken": 0.012131929397583008,
+    "hints_used": 0,
+    "timestamp": "2026-03-31T08:34:59.686622",
+    "session_id": "8cff162c"
+  },
+  {
+    "agent_id": "default-agent",
+    "agent_name": "PyTest-Bot",
+    "model": "Mock-LLM",
+    "task_id": "pod_crash_loop",
+    "score": 0.02,
+    "success": true,
+    "steps": 1,
+    "time_taken": 0.012562274932861328,
+    "hints_used": 0,
+    "timestamp": "2026-03-31T08:38:59.809174",
+    "session_id": "327bfdba"
+  },
+  {
+    "agent_id": "default-agent",
+    "agent_name": "PyTest-Bot",
+    "model": "Mock-LLM",
+    "task_id": "pod_crash_loop",
+    "score": 0.02,
+    "success": true,
+    "steps": 1,
+    "time_taken": 0.01313638687133789,
+    "hints_used": 0,
+    "timestamp": "2026-03-31T08:39:50.047779",
+    "session_id": "b9e4c564"
+  },
+  {
+    "agent_id": "default-agent",
+    "agent_name": "PyTest-Bot",
+    "model": "Mock-LLM",
+    "task_id": "pod_crash_loop",
+    "score": 0.02,
+    "success": true,
+    "steps": 1,
+    "time_taken": 0.014377832412719727,
+    "hints_used": 0,
+    "timestamp": "2026-03-31T08:34:24.569703",
+    "session_id": "63b3baac"
+  },
+  {
+    "agent_id": "default-agent",
+    "agent_name": "PyTest-Bot",
+    "model": "Mock-LLM",
+    "task_id": "pod_crash_loop",
+    "score": 0.02,
+    "success": true,
+    "steps": 1,
+    "time_taken": 0.015414714813232422,
+    "hints_used": 0,
+    "timestamp": "2026-03-31T08:35:59.100100",
+    "session_id": "5fdcef11"
+  }
+]

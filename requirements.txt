@@ -1,0 +1,33 @@
+# --- Core Environment Framework ---
+fastapi
+uvicorn[standard]
+pydantic
+pydantic-settings
+loguru
+slowapi
+prometheus_client
+aiosqlite
+
+# --- Evaluation & Inference ---
+openai
+requests
+numpy
+psutil
+
+# --- Quality of Life (Technical Simulation) ---
+python-multipart
+typing-extensions
+faker
+
+# --- UI Dashboard ---
+streamlit
+plotly
+pandas
+
+# --- Recording & Visualization ---
+Pillow
+
+# --- Testing ---
+pytest
+pytest-asyncio
+httpx

@@ -1,0 +1,127 @@
+version: "2.0.0"
+name: "Kube-SRE-Sim"
+description: "High-fidelity SRE benchmarking environment for evaluating AI agents on infrastructure remediation tasks."
+entry_point: "main:SREEnvironment"
+version_tag: "v2.0.0"
+
+runtime:
+  python: "3.11"
+  docker: true
+
+task_definitions:
+  - id: "pod_crash_loop"
+    difficulty: "easy"
+    category: "Pod Failures"
+    description: "A mission-critical pod is stuck in CrashLoopBackOff. Restore service."
+    time_limit: 180
+    hints:
+      - "Check the api-gateway pod status and logs"
+      - "The pod is crashing due to a panic"
+      - "Try restarting the deployment"
+      - "kubectl restart api-gateway"
+
+  - id: "oom_kill_leak"
+    difficulty: "medium"
+    category: "Resource Management"
+    description: "Identify a memory leak in auth-service and update resource limits."
+    time_limit: 240
+    hints:
+      - "Check the auth-service memory usage in logs"
+      - "The memory limit (64Mi) is too low for the Java app"
+      - "Increase the memory limit for auth-service"
+      - "kubectl set resources auth-service --limits=memory=2Gi"
+
+  - id: "cascading_failure"
+    difficulty: "hard"
+    category: "Process Management"
+    description: "System experiencing extreme latency. A zombie process in db-proxy is consuming resources."
+    time_limit: 300
+    hints:
+      - "Check db-proxy for resource issues"
+      - "There might be zombie processes consuming CPU"
+      - "List and kill zombie processes"
+      - "kill zombie 8821"
+
+  - id: "network_partition"
+    difficulty: "hard"
+    category: "Networking"
+    description: "Intermittent connectivity issues. Network policies may be misconfigured."
+    time_limit: 300
+    hints:
+      - "Check network policies in the namespace"
+      - "Auth-service cannot reach db-proxy due to policy"
+      - "Delete the restrictive network policy"
+      - "kubectl delete networkpolicy allow-external"
+
+  - id: "configmap_mismatch"
+    difficulty: "medium"
+    category: "Configuration"
+    description: "API Gateway returning 500 errors. Environment variables are not being read correctly."
+    time_limit: 240
+    hints:
+      - "Check the environment variables for api-gateway"
+      - "The DATABASE_URL is missing or incorrect"
+      - "Update the configmap with correct values"
+      - "kubectl set env configmap/api-config DATABASE_URL=postgresql://db-proxy:5432/prod"
+
+  - id: "secret_mismatch"
+    difficulty: "medium"
+    category: "Security"
+    description: "Authentication service failing to validate tokens. Secrets may have been rotated."
+    time_limit: 240
+    hints:
+      - "Check the secrets for auth-service"
+      - "The JWT_SECRET has been rotated"
+      - "Update the secret with correct value"
+      - "kubectl set secret auth-secrets --from-literal=jwt-secret=production-secret-key-2024"
+
+  - id: "hpa_failure"
+    difficulty: "hard"
+    category: "Auto-scaling"
+    description: "Auto-scaling not working. High traffic causing timeouts."
+    time_limit: 300
+    hints:
+      - "Check the HPA configuration for api-gateway"
+      - "The maxReplicas is too low for current traffic"
+      - "Increase the max replicas"
+      - "kubectl autoscale deployment api-gateway --min=2 --max=10 --cpu-percent=70"
+
+  - id: "pv_orphan"
+    difficulty: "expert"
+    category: "Storage"
+    description: "Database pod stuck in Pending state. PVC bound to deleted PV."
+    time_limit: 360
+    hints:
+      - "Check the PVC status"
+      - "The PVC is bound to a deleted PV"
+      - "Delete and recreate the PVC"
+      - "kubectl delete pvc data-pvc"
+
+  - id: "dns_resolution"
+    difficulty: "expert"
+    category: "Networking"
+    description: "Services cannot communicate via service names. CoreDNS may be malfunctioning."
+    time_limit: 360
+    hints:
+      - "Check CoreDNS status"
+      - "CoreDNS is in a restart loop"
+      - "Restart the CoreDNS deployment"
+      - "kubectl rollout restart deployment coredns -n kube-system"
+
+  - id: "image_pull_backoff"
+    difficulty: "easy"
+    category: "Image Management"
+    description: "New deployment failing to pull container image. Registry credentials may be expired."
+    time_limit: 180
+    hints:
+      - "Check the image pull status"
+      - "The image tag is incorrect"
+      - "Update to the correct image"
+      - "kubectl set image deployment/auth-service auth-service=registry.internal/new-auth:stable"
+
+metadata:
+  tags: ["sre", "infrastructure", "devops", "agent-eval", "kubernetes", "sre-benchmark"]
+  authors: ["Kube-SRE-Sim Team"]
+  license: "MIT"
+  repository: "https://github.com/your-repo/kube-sre-sim"
+  deployed: "huggingface.co/spaces/your-space/kube-sre-sim"

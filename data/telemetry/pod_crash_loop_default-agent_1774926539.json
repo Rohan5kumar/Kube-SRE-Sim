@@ -1,0 +1,64 @@
+{
+  "session_id": "327bfdba",
+  "task_id": "pod_crash_loop",
+  "agent_id": "default-agent",
+  "timestamp": "2026-03-31T08:38:59.809969",
+  "success": true,
+  "metrics": {
+    "step_count": 1,
+    "total_reward": 0.02,
+    "diagnostic_actions": 1,
+    "fix_attempts": 0,
+    "hints_used": 0,
+    "start_time": 1774926539.7966022,
+    "end_time": 1774926539.8091645,
+    "time_elapsed": 0.012562274932861328,
+    "completed": true,
+    "success": true,
+    "action_history": [
+      {
+        "step": 1,
+        "command": "kubectl",
+        "args": [
+          "get",
+          "pods"
+        ],
+        "output": "NAME              READY   STATUS             RESTARTS   AGE\napi-gateway       0/1     CrashLoopBackOff   12         1d\nauth-service      1/1     Running            0          1d\ndb-proxy          1/1     Running            0          1d\n",
+        "reward": 0.02,
+        "reward_details": {
+          "breakdown": {
+            "diagnostic": 0.02,
+            "fix": 0.0,
+            "penalty": 0.0,
+            "time_bonus": 0.0,
+            "hint_penalty": 0.0,
+            "total": 0.02
+          },
+          "action_type": "diagnostic",
+          "is_optimal": false,
+          "anti_cheese_triggered": false,
+          "anti_cheese_reason": "",
+          "reason": "Valid diagnostic: kubectl"
+        }
+      }
+    ]
+  },
+  "reward_details": [
+    {
+      "breakdown": {
+        "diagnostic": 0.02,
+        "fix": 0.0,
+        "penalty": 0.0,
+        "time_bonus": 0.0,
+        "hint_penalty": 0.0,
+        "total": 0.02
+      },
+      "action_type": "diagnostic",
+      "is_optimal": false,
+      "anti_cheese_triggered": false,
+      "anti_cheese_reason": "",
+      "reason": "Valid diagnostic: kubectl"
+    }
+  ],
+  "export_version": "1.0"
+}

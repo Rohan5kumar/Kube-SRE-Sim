@@ -1,0 +1,41 @@
+name: OpenEnv Compliance Check
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install openenv-core[core]>=0.2.1 pytest psutil
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+
+      - name: Run OpenEnv Validation
+        run: |
+          # The 2026 CLI supports direct manifest validation
+          openenv validate .
+        
+      - name: Verify Docker Build
+        run: |
+          # Ensures the Dockerfile is technically sound without pushing
+          docker build -t openenv-test-build .
+
+      - name: Logic Unit Tests
+        run: |
+          # Run your state machine logic tests
+          export PYTHONPATH=$PYTHONPATH:.
+          python -m pytest test_sre.py
